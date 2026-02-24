@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Crop Advisory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('https://images.unsplash.com/photo-1600423115367-87ea7661688f?auto=format&fit=crop&w=1920&q=80');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+        .container {
+            width: 95%;
+            max-width: 900px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #2e7d32;
+            font-size: 32px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 1px solid #2e7d32;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        /* LANDSCAPE RESULT SECTION */
+
+        .result {
+            margin-top: 35px;
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            animation: slideUp 0.6s ease-in-out;
+        }
+
+        .result-left {
+            flex: 1;
+            text-align: left;
+        }
+
+        .result-left h2 {
+            font-size: 30px;
+            color: #1b5e20;
+            margin-top: 10px;
+        }
+
+        .result-right {
+            flex: 1;
+            text-align: left;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background: #2e7d32;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: gray;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 768px){
+            .container {
+                padding: 25px;
+            }
+
+            .result {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .result-left,
+            .result-right {
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌾 Smart Crop Advisory</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <input name="city" placeholder="Enter City (Optional for Auto Weather)">
+
+        <input name="N" placeholder="Nitrogen" required>
+        <input name="P" placeholder="Phosphorus" required>
+        <input name="K" placeholder="Potassium" required>
+
+        <input name="temperature" placeholder="Temperature (if no city)">
+        <input name="humidity" placeholder="Humidity (if no city)">
+
+        <input name="ph" placeholder="pH Level" required>
+        <input name="rainfall" placeholder="Rainfall (mm)" required>
+
+        <button type="submit">Predict Crop</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+
+        <div class="result-left">
+            <h3>🌱 Recommended Crop</h3>
+            <h2>{{ prediction }}</h2>
+        </div>
+
+        <div class="result-right">
+            <h4>📊 Confidence</h4>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ confidence }}%;">
+                    {{ confidence }}%
+                </div>
+            </div>
+
+            <h4 style="margin-top:20px;">🌿 Fertilizer Suggestion</h4>
+            <p>{{ fertilizer }}</p>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <footer>
+        AI Powered Smart Agriculture System
+    </footer>
+
+</div>
+
+</body>
+</html>
